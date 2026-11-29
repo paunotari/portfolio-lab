@@ -1513,6 +1513,9 @@ negative results on the regime layer stand.
   Sharpe 0.49, not 0.50. All-weather without EM 0.83, not 0.84. Long-menu 1/N gain +0.06, not +0.07;
   quarterly-return p 0.06 and 0.09, not 0.10.
 - Appendix said overlay cash earns zero; the code pays the T-bill (M48).
+- "Sixteen FRED series feed the regime classifier" is wrong: 16 are downloaded, the classifier uses
+  NINE (`config.MACRO_STATE_GROWTH_COMPONENTS` 5 + `_INFLATION_COMPONENTS` 4). Same error in v1.0
+  (SSRN). No result changes.
 **New reading (60-month-warmup race, scored from 2004):** min-variance trails 1/N in cumulative
 wealth until 2014-09 (−20% at worst, 2007-10), peaks 50% ahead (2024-11) and ends 23% ahead
 (2026-06). In 2022 its drawdown equals 1/N's (−28% vs −27%); all-weather and 1/N + trend ≈ −13%.
