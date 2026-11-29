@@ -116,6 +116,11 @@ Check items off as completed. Add new ones as they come up; keep entries short a
 - [ ] Owner decides the affiliation line: the email is now @uji.es but the title page still says
       "Independent researcher ... independently of any institutional affiliation".
 - [ ] Verify `merton1980` and `romano2005` against the journals (added in v2.1).
+- [x] Second review round (pages up to §3): wording, and the false "four combinations have no index"
+      sentence replaced, with the random-removal check (M65). Descriptive table no longer overflows.
+- [ ] Owner decision: collect the four absent indices (Europe Quality, World Enhanced Value, World
+      ex-USA Momentum and Quality) and run the 32-sleeve menu directly — downloading needs the owner's OK.
+- [ ] The SSRN version (v1.0) still says those four "have no index": fix in the next SSRN revision.
 - [ ] If a strict 20-page limit is needed: relax the 12pt paragraph spacing (journal format) or
       move the 28-sleeve descriptive table out of the paper.
 

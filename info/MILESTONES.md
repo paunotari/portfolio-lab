@@ -1020,11 +1020,12 @@ about 1.3 to 1.4 independent bets either way. The within-region cross-factor cor
 **0.884** on disjoint regions against 0.885 on all eight, i.e. that number never depended on
 nesting at all, which is what one would expect since it compares factors *within* a region.
 **⇒ Consequence.** The §6 headline survives its most obvious attack, and the paper now says so
-in §6 rather than leaving the reader to wonder. Also relevant to the four absent sleeves (Europe
-has no Quality, World none for Enhanced Value, World ex-USA neither Momentum nor Quality): they
-are missing from MSCI's coverage, not dropped for performance, and since all four would be
-further highly-correlated equity sleeves, including them would push DR² DOWN. The reported 1.31
-is if anything generous to the menu.
+in §6 rather than leaving the reader to wonder.
+**Correction (2026-11-29, owner):** this entry, and the paper up to v2.0 (SSRN included), said the
+four absent combinations (Europe Quality, World Enhanced Value, World ex-USA Momentum and Quality)
+"are missing from MSCI's coverage". FALSE: the indices exist; they were not collected when the data
+were first assembled for personal research. The further claim that adding them "would push DR²
+DOWN" was never measured — withdrawn. The indirect check that replaces it is M65.
 **See:** `inference.dr2_bootstrap` on the disjoint column subset. **Data:** 330 months,
 1999-01→2026-06. **Status:** measured.
 
@@ -1518,3 +1519,24 @@ wealth until 2014-09 (−20% at worst, 2007-10), peaks 50% ahead (2024-11) and e
 **See:** `paper/v2.1/figures/F_time_path.pdf`, `tables/time_path_facts.json`.
 **Code:** `paper/v2.1/build_assets.py` from `outputs/v2.0/wf_returns_warmup60.csv`.
 **Validation:** descriptive (one path, no test); tests 23/53/17 pass.
+
+## M65 — Four of the 32 combinations are not in the menu: removing four at random barely moves it (2026-11-29)
+**Claim (measured, indirect):** we cannot score the absent four without their data, so the check runs
+the other way: drop 4 of the 28 sleeves at random, 500 draws (491 distinct sets).
+
+| | full menu | 95% of draws | min / max |
+|---|---|---|---|
+| DR² under 1/N | 1.31 | 1.28 – 1.33 | 1.26 / 1.34 |
+| 1/N Sharpe (excess) | 0.745 | 0.72 – 0.77 | 0.70 / 0.78 |
+| Min-var Sharpe | 0.935 | 0.87 – 0.95 | 0.85 / 0.97 |
+| Min-var minus 1/N | +0.19 | +0.12 – +0.22 | +0.10 / +0.25 |
+| its p (unadjusted) | 0.065 | 0.04 – 0.16 | 0.035 / 0.25 |
+
+Min-var, ERC and HRP are ahead of 1/N in every draw. **The p-value is the fragile figure:** below
+0.05 in **11.6%** of draws (ERC 0%, HRP 0.4%). Family-wise p was not computed per draw.
+**⇒ Consequence.** Redundancy and ranking do not depend on the exact menu; "min-var not significant"
+is a close call at the single-test level. Removal is a proxy for addition, not the same experiment.
+**See:** `outputs/v2.0/audit/drop4.csv`, `drop4_summary.json`; v2.1 §3.
+**Code:** `python -m portfolio_lab.v2.audit drop4` (light 4-rule race, `simple_race`; it reproduces
+the full-menu 0.93 / 0.75 / p 0.065). **Data:** 28 MSCI sleeves, 1999-01→2026-06.
+**Validation:** measured; tests pass.

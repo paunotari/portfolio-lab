@@ -13,6 +13,8 @@ Each job writes to outputs/v2.0/audit/ and can run in its own process:
              than one menu.
 - momentum   cross-sectional momentum refit monthly and quarterly, not only annually
 - proxy      the 90-year race in excess returns, with p-values (v1 reported neither)
+- drop4      remove four of the 28 sleeves at random (500 draws): does the menu's
+             incompleteness (28 of 32 combinations) matter?
 - worked     the shrinkage estimator worked out on real numbers, for the explanation in the paper
 - race jobs  full walk-forwards under one changed assumption, in excess returns:
              loro:<REGION>, lag2, refit6, refit24, cov:<estimator>, caps:<s>_<g>, disjoint, ff_intl
@@ -199,6 +201,45 @@ def job_menus():
                     summ[f"{era} | {scope} | {rule} | {x}"] = dict(spearman=float(rho), p=float(p),
                                                                    n=len(g))
     (OUT / "menus_spearman.json").write_text(json.dumps(summ, indent=1))
+    print(json.dumps(summ, indent=1))
+
+
+# ------------------------------------------------------------------ menu completeness
+
+def job_drop4(draws: int = 500):
+    """The menu holds 28 of the 32 region-by-style combinations. The other four cannot be scored
+    without their data, so the proxy runs the other way: remove four of the 28 at random and see
+    how far the race and DR^2 move."""
+    eq = opt.load_returns()
+    rng = np.random.default_rng(C.OPTIMIZER_SEED)
+
+    def one(rets: pd.DataFrame) -> dict:
+        m = simple_race(rets)
+        ex = _excess(m)
+        sr = ex.mean() / ex.std() * np.sqrt(12)
+        row = dict(dr2_1n=menu_stats(rets)["dr2_1n"], **{f"sharpe_{c}": float(sr[c]) for c in m.columns})
+        for rule in ("Min-variance", "ERC", "HRP"):
+            t = I.sharpe_diff_test(ex[rule], ex["1/N"])
+            row[f"d_{rule}"] = t["delta"] * np.sqrt(12)
+            row[f"p_{rule}"] = t["p_boot"]
+        return row
+
+    full = one(eq)
+    rows = []
+    for i in range(draws):
+        out = sorted(rng.choice(eq.shape[1], size=4, replace=False))
+        rows.append(dict(draw=i, dropped="; ".join(eq.columns[out]),
+                         **one(eq.drop(columns=eq.columns[out]))))
+    t = pd.DataFrame(rows)
+    OUT.mkdir(parents=True, exist_ok=True)
+    t.to_csv(OUT / "drop4.csv", index=False)
+    summ = {k: dict(full=v, median=float(t[k].median()), p2_5=float(t[k].quantile(0.025)),
+                    p97_5=float(t[k].quantile(0.975)), min=float(t[k].min()), max=float(t[k].max()))
+            for k, v in full.items()}
+    for rule in ("Min-variance", "ERC", "HRP"):
+        summ[f"share_p_below_0.05_{rule}"] = float((t[f"p_{rule}"] < 0.05).mean())
+        summ[f"share_ahead_of_1N_{rule}"] = float((t[f"d_{rule}"] > 0).mean())
+    (OUT / "drop4_summary.json").write_text(json.dumps(summ, indent=1))
     print(json.dumps(summ, indent=1))
 
 
@@ -435,7 +476,7 @@ def collect() -> dict:
 # ------------------------------------------------------------------ full walk-forwards
 
 def run_job(job: str):
-    if job in ("facts", "dr2", "menus", "momentum", "proxy", "worked", "widen"):
+    if job in ("facts", "dr2", "drop4", "menus", "momentum", "proxy", "worked", "widen"):
         return globals()[f"job_{job}"]()
     if job.startswith("placebo:"):                     # placebo:<mode>:<b>:<seed> (parallel chunks)
         from portfolio_lab.portfolio import placebo as PL
