@@ -338,6 +338,8 @@ def job_worked():
             blended = (n * modern + m * d["long_diff"]) / (n + m) if d["agree"] else modern
             rows.append(dict(factor=ftype, state=state.split(" (")[0], beta=p["beta"], n_modern=n,
                              m_long=m, gate_open=d["agree"], modern_pct=modern * 100,
+                             factor_long_pct=d["factor_long_mean"] * 100,
+                             factor_modern_pct=d["factor_modern_mean"] * 100,
                              long_mapped_pct=d["long_diff"] * 100, blended_pct=blended * 100,
                              weight_on_long=(m / (n + m)) if d["agree"] else 0.0))
     t = pd.DataFrame(rows)

@@ -111,6 +111,8 @@ def msci_factor_prior(rets: pd.DataFrame) -> dict | None:
       - long_diff = beta * mean FF factor return in that quadrant over the LONG sample
       - agree: do the long and modern samples agree on the factor's SIGN in that quadrant?
         (views.py blends toward long_diff only where they do — never replaces blindly)
+      - factor_long_mean / factor_modern_mean: the two FF averages whose signs `agree` compares
+        (reporting only; no estimator reads them)
 
     Walk-forward honesty: everything is clipped to `rets.index.max()`, so a training window
     ending in 2015 uses 1960-2015 long history, not the future. Returns None when the FF file
@@ -147,7 +149,8 @@ def msci_factor_prior(rets: pd.DataFrame) -> dict | None:
                 continue
             per_state[state] = dict(
                 agree=bool(np.sign(f_long.mean()) == np.sign(f_mod.mean())),
-                long_diff=float(beta * f_long.mean()), n_long=int(len(f_long)))
+                long_diff=float(beta * f_long.mean()), n_long=int(len(f_long)),
+                factor_long_mean=float(f_long.mean()), factor_modern_mean=float(f_mod.mean()))
         if per_state:
             out[ftype] = dict(beta=beta, states=per_state)
     return out or None
