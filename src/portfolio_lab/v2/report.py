@@ -184,9 +184,11 @@ def tex_alpha_vs_1n(al: pd.DataFrame, order: list[str]) -> str:
         for mdl in models:
             x = a.loc[(name, mdl)]
             pv = x.p_boot if "p_boot" in x and np.isfinite(x.p_boot) else x.p_vs_1N
-            ps = f"{pv:.2f}" if pv >= 0.01 else (f"{pv:.3f}" if pv >= 0.001 else "$<$0.001")
+            # three decimals below 0.10 so a printed "0.05" is never ambiguous; bold follows the
+            # p-value SHOWN (the bootstrap one), not the Newey-West one
+            ps = "$<$0.001" if pv < 0.001 else (f"{pv:.3f}" if pv < 0.10 else f"{pv:.2f}")
             s = f"{_num(100 * x.alpha_vs_1N_ann, 1, sign=True)} ({ps})"
-            cells.append(f"\\textbf{{{s}}}" if x.p_vs_1N < 0.05 else s)
+            cells.append(f"\\textbf{{{s}}}" if round(pv, 3) < 0.05 else s)
         rows.append(" & ".join([DISPLAY[name]] + cells))
     short = {"CAPM": "CAPM", "Carhart 4F": "Carhart 4F", "4F + EM market": "4F + EM",
              "FF5 + WML + EM": "FF5 + WML + EM", C.V2_PRIMARY_MODEL: "P (primary)"}

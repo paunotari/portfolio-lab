@@ -1498,3 +1498,23 @@ block automated downloads). **Status:** corrected for 2004-12 onward.
 labels below the scrambled mean in 8 of 12 cells, 1/N identical in all 86 runs. Estimator A/B:
 Δ Sharpe +0.032, +0.031, −0.027, every effect ≤ 1.1 null sd, helps in 30–65% of replicates. The
 negative results on the regime layer stand.
+
+## M64 — Condensing the paper: text-vs-results corrections, and when min-variance's lead arose (2026-11-29)
+**Corrections (prose or table formatting that disagreed with the run behind it; all fixed in
+`paper/v2.1/`, still present in the v2.0 text):**
+- "Every other rule sits at p ≥ 0.17" was false: only those AHEAD of 1/N (laggards reach 0.067).
+- Correlation among the twelve equity rules without overlays is 0.74–0.999, not 0.78–0.999.
+- Min-var alpha over 1/N: the text quoted Newey-West p (0.08 CAPM, 0.06 Carhart) while the table
+  showed bootstrap p (0.12, 0.096). Bootstrap is the one to quote.
+- `report.tex_alpha_vs_1n` bolded on the Newey-West p while printing the bootstrap p (cells with
+  p 0.06–0.09 in bold). Fixed in code; `tab_alpha_vs_1n.tex` regenerated.
+- DR² at the ratio-maximizing weights on the 28 sleeves is 1.45, not 1.46. Proxy 1936–2026 min-var
+  Sharpe 0.49, not 0.50. All-weather without EM 0.83, not 0.84. Long-menu 1/N gain +0.06, not +0.07;
+  quarterly-return p 0.06 and 0.09, not 0.10.
+- Appendix said overlay cash earns zero; the code pays the T-bill (M48).
+**New reading (60-month-warmup race, scored from 2004):** min-variance trails 1/N in cumulative
+wealth until 2014-09 (−20% at worst, 2007-10), peaks 50% ahead (2024-11) and ends 23% ahead
+(2026-06). In 2022 its drawdown equals 1/N's (−28% vs −27%); all-weather and 1/N + trend ≈ −13%.
+**See:** `paper/v2.1/figures/F_time_path.pdf`, `tables/time_path_facts.json`.
+**Code:** `paper/v2.1/build_assets.py` from `outputs/v2.0/wf_returns_warmup60.csv`.
+**Validation:** descriptive (one path, no test); tests 23/53/17 pass.

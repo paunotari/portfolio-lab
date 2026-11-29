@@ -108,6 +108,17 @@ Check items off as completed. Add new ones as they come up; keep entries short a
       construction conclusions hold in all three seats; the currency seat moves levels,
       never decisions. C2 deep dive done (`literature/classics/currency-hedging.md`).
 
+### Paper v2.1 — condensed clean version (2026-11-29)
+
+- [x] ~21-page clean version (`paper/v2.1/`), owner's review notes 1–5 applied, three charts that
+      do not duplicate tables, email pnotari@uji.es; prose re-checked against the results (M64).
+- [ ] Owner reads it; continue collecting comments in `paper/v2.0/NOTAS_REVISION.md`.
+- [ ] Owner decides the affiliation line: the email is now @uji.es but the title page still says
+      "Independent researcher ... independently of any institutional affiliation".
+- [ ] Verify `merton1980` and `romano2005` against the journals (added in v2.1).
+- [ ] If a strict 20-page limit is needed: relax the 12pt paragraph spacing (journal format) or
+      move the 28-sleeve descriptive table out of the paper.
+
 ### Paper v2.0 — the collaborator's review (2026-10-29)
 
 > A portfolio-optimization researcher (likely collaborator from now on) reviewed the SSRN
@@ -153,7 +164,7 @@ Check items off as completed. Add new ones as they come up; keep entries short a
       the "changing the menu" exhibit and the 1973–74 stress episode. Until then they are flagged.
 - [ ] Owner's call: `ingest/asset_classes.py` now fetches GLD from Yahoo's chart endpoint
       (unofficial, personal-research use). Keep, or replace with an owner-exported file.
-- [ ] Regenerate Exhibit 12 (frontier figure) with the corrected gold before submission.
+- [x] Frontier figure regenerated with the corrected gold (paper v2.1).
 - [ ] **Owner decides: the thesis changed** (blue notes in the abstract and §6.2). Is the title
       still right? Does the collaborator agree with framing M57 as a finding?
 - [ ] Extend the 12-menu test to the engines the optimization side uses (shorting, estimated

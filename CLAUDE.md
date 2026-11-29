@@ -44,7 +44,9 @@ python tests/test_optimizer.py      # optimizer-stack unit tests — must pass b
 python tests/test_v2.py             # v2.0 unit tests — must pass before committing
 python scripts/run_v2.py            # v2.0 experiments (collaborator review) -> outputs/v2.0, paper/v2.0/tables
 python paper/v2.0/build_v2_tex.py   # regenerate paper_v2.tex (v1 text + marked changes)
+python3 paper/v2.1/build_assets.py  # compact tables + figures of the condensed paper v2.1
 ```
 The interpreter is the system `python3` (the `.venv` has no packages). The paper lives in
-`paper/v1.0/` (frozen SSRN version) and `paper/v2.0/` (current, colour-coded); the owner compiles
+`paper/v1.0/` (frozen SSRN version), `paper/v2.0/` (colour-coded diff against v1) and `paper/v2.1/`
+(CURRENT: clean, condensed, ~21 pages; edit `paper_v2_1.tex` by hand); the owner compiles
 the LaTeX — write the `.tex`, do not deliver PDFs.
