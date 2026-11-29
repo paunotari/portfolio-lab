@@ -123,6 +123,8 @@ Check items off as completed. Add new ones as they come up; keep entries short a
 - [ ] The SSRN version (v1.0) still says those four "have no index", and that sixteen FRED series feed
       the classifier (nine do): fix both in the next SSRN revision.
 - [x] §4.3 now gives the classifier's series, formula and state thresholds (review note 6).
+- [x] Every symbol in the formulas is defined, including the step from the blended excess to the
+      expected return per state and the blending of the Treasury and gold proxies (review note 7).
 - [ ] If a strict 20-page limit is needed: relax the 12pt paragraph spacing (journal format) or
       move the 28-sleeve descriptive table out of the paper.
 
