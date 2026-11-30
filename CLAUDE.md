@@ -35,6 +35,9 @@ For what the code does and how it's structured, read **[info/CLAUDE.md](info/CLA
    - Exception: still ask first for anything destructive or irreversible beyond a normal commit
      (force-push, history rewrite, deleting data, etc.) — this pre-authorization covers ordinary
      commit + push only.
+   - **The paper drafts are never pushed.** `paper/v2.0/` and `paper/v2.1/` are gitignored and
+     untracked (owner decision, 2026-11-30): they live only on the owner's disk, with no git
+     history from that date. Never `git add -f` them. `paper/v1.0/` (SSRN) stays tracked.
 
 ## Quick reference
 ```bash
@@ -48,5 +51,6 @@ python3 paper/v2.1/build_assets.py  # compact tables + figures of the condensed 
 ```
 The interpreter is the system `python3` (the `.venv` has no packages). The paper lives in
 `paper/v1.0/` (frozen SSRN version), `paper/v2.0/` (colour-coded diff against v1) and `paper/v2.1/`
-(CURRENT: clean, condensed, ~21 pages; edit `paper_v2_1.tex` by hand); the owner compiles
+(CURRENT: clean, condensed, 22 pages; edit `paper_v2_1.tex` by hand); v2.0 and v2.1 are local-only
+(gitignored, see step 4). The owner compiles
 the LaTeX — write the `.tex`, do not deliver PDFs.

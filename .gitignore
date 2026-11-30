@@ -32,3 +32,8 @@ env/
 # must not be redistributed. Kept locally, never committed.
 data/raw/msci_indexes/
 data/raw/msci_api/
+
+# Paper drafts v2.0 and v2.1 stay local, never pushed (owner decision 2026-11-30).
+# paper/v1.0 (the SSRN version) stays tracked.
+/paper/v2.0/
+/paper/v2.1/

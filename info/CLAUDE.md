@@ -50,7 +50,9 @@ portfolio_lab/                     (repo root)
 │   ├── v1.0/                      FROZEN — the SSRN version (2026-08-30; also git tag v1.0-ssrn).
 │   │                              tex/paper.tex (submitted LaTeX), draft.md / draft2.md (markdown
 │   │                              drafts), make_figures.py → figures/F0-F7.{pdf,png}. Do not edit.
-│   ├── v2.1/                      CURRENT (2026-11-29): the condensed clean version (~21 pp),
+│   │                              v2.0/ and v2.1/ are LOCAL-ONLY since 2026-11-30: gitignored and
+│   │                              untracked, never pushed (owner decision); not in a fresh clone.
+│   ├── v2.1/                      CURRENT (2026-11-29): the condensed clean version (22 pp),
 │   │                              paper_v2_1.tex HAND-WRITTEN; build_assets.py → tables/ (compact
 │   │                              exhibits, incl. its own Exhibit 1 `tab_worked` with the two
 │   │                              factor averages the gate compares) + figures/ (frontier, time
