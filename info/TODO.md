@@ -129,6 +129,8 @@ Check items off as completed. Add new ones as they come up; keep entries short a
       the modern record "twice too good" (review note 8).
 - [x] Paper drafts made local-only (2026-11-30): `paper/v2.0/` and `paper/v2.1/` gitignored and
       untracked; earlier versions remain in the GitHub history.
+- [ ] The GitHub repo was made PRIVATE on 2026-11-30 until the paper is finished: make it public
+      again then (the SSRN v1.0 cites github.com/paunotari/portfolio-lab, a dead link meanwhile).
 - [x] Chapter 4 reframed (review note 9): §4.3 opens with what the regime layer is for, Exhibit 1
       gets its takeaway, and the measures table became prose (appraisal ratio dropped: unreported).
 - [ ] If a strict 20-page limit is needed: relax the 12pt paragraph spacing (journal format) or
