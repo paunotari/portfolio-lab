@@ -133,6 +133,18 @@ Check items off as completed. Add new ones as they come up; keep entries short a
       again then (the SSRN v1.0 cites github.com/paunotari/portfolio-lab, a dead link meanwhile).
 - [x] Chapter 4 reframed (review note 9): §4.3 opens with what the regime layer is for, Exhibit 1
       gets its takeaway, and the measures table became prose (appraisal ratio dropped: unreported).
+- [x] Pre-submission revision (2026-12-06, local `revision/`, one Reviewer↔Editor iteration): 31 fixes
+      in green in `revision/final/main_marked.pdf` (23 pages, accepted by the owner); 0 number
+      mismatches. Report with the pending author decisions: `revision/REVISION_REPORT.md` §5.
+- [ ] Owner: adopt `revision/final/` into `paper/v2.1/`, then work through REVISION_REPORT §5 (five
+      numbers with no saved file, R1-08; family-wise p for volatility targeting's IR loss, R1-14;
+      CI for the leader's ΔSharpe, R1-15; missing references and attributions, R1-33/34; exhibit
+      generator changes: Exhibit 7/9 "19 sleeves" labels, ^a on Exhibit 5 row 4, p-value decimals).
+- [ ] Ledger corrections found by the revision (needs owner OK): M54 "seven Quality sleeves" → six
+      (also the `v2/benchmarks.py` docstring); M64 correlation range 0.74 → 0.78; M61 13.4% vs the
+      figure's 13.3%; the sign-agreement entry must name its window (14/16 on 1997–2026, 13/16 on
+      the paper's 1999–2026); caveat #24 in `info/CLAUDE.md` gives gold as 13%/0.05, M62 says
+      13.7%/0.06.
 - [ ] If a strict 20-page limit is needed: relax the 12pt paragraph spacing (journal format) or
       move the 28-sleeve descriptive table out of the paper.
 
