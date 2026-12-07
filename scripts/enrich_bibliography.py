@@ -28,6 +28,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import re
 import subprocess
 import sys
@@ -39,7 +40,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 TEX = ROOT / "paper" / "tex" / "paper.tex"
-MAILTO = "[email redacted]"          # Crossref "polite pool" — faster, and it is courteous
+# Crossref "polite pool": a contact address makes the API faster, and it is courteous.
+# Set CROSSREF_MAILTO in the environment; without it the requests go anonymous.
+MAILTO = os.environ.get("CROSSREF_MAILTO", "").strip()
 API = "https://api.crossref.org/works"
 
 # Entries that are not journal articles: no page range is expected of them.
@@ -102,7 +105,7 @@ def crossref(entry: dict) -> list[dict]:
     # CERTIFICATE_VERIFY_FAILED on every call while curl (system certs) works fine.
     out = subprocess.run(
         ["curl", "-sS", "--fail", "--max-time", "30",
-         "-H", f"User-Agent: portfolio-lab-bib/1.0 (mailto:{MAILTO})", url],
+         "-H", "User-Agent: portfolio-lab-bib/1.0" + (f" (mailto:{MAILTO})" if MAILTO else ""), url],
         capture_output=True, text=True)
     if out.returncode != 0:
         raise RuntimeError(out.stderr.strip()[:120] or f"curl exit {out.returncode}")
