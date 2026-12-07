@@ -133,11 +133,10 @@ Check items off as completed. Add new ones as they come up; keep entries short a
       (and `user.email` set to it locally); the personal address scrubbed from old `info/TODO.md` and
       `scripts/enrich_bibliography.py` blobs (the Crossref contact now comes from `CROSSREF_MAILTO`).
       It remains only in `paper/v1.0/tex/paper.tex`, the author contact of the public SSRN text.
-- [ ] Delete the renamed pre-rewrite repo `paunotari/portfolio-lab-old` (private; it still holds the
-      drafts' history). Needs the owner on the web (Settings → Danger zone) or a token with the
-      `delete_repo` scope. Local mirror backup: `paper/backups/2026-12-07_before_history_purge/`.
-- [ ] The GitHub repo was made PRIVATE on 2026-11-30 until the paper is finished: make it public
-      again then (the SSRN v1.0 cites github.com/paunotari/portfolio-lab, a dead link meanwhile).
+- [x] Renamed pre-rewrite repo `paunotari/portfolio-lab-old` deleted on GitHub, 2026-12-07; its
+      old commits are no longer served. Local mirror backup: `paper/backups/2026-12-07_before_history_purge/`.
+- [x] Repo PUBLIC again since 2026-12-07 (private 2026-11-30 → 12-07), after the pre-publication
+      audit and history rewrite; the link cited in the SSRN v1.0 resolves again.
 - [x] Chapter 4 reframed (review note 9): §4.3 opens with what the regime layer is for, Exhibit 1
       gets its takeaway, and the measures table became prose (appraisal ratio dropped: unreported).
 - [x] Pre-submission revision (2026-12-06, local `revision/`, one Reviewer↔Editor iteration): 31 fixes
