@@ -68,6 +68,8 @@ portfolio_lab/                     (repo root)
 ├── scripts/run_pipeline.py        one command to rebuild everything (v1)
 ├── scripts/run_v2.py              the v2.0 experiments → outputs/v2.0 + paper/v2.0/tables
 ├── scripts/build_paper_assets.py  compact exhibits of paper v2.1 → paper/v2.1/{tables,figures}
+├── scripts/enrich_bibliography.py verified Crossref page ranges/DOIs for the v1 bibliography;
+│                                  contact address from the env var CROSSREF_MAILTO (optional)
 ├── tests/test_pipeline.py         data-integrity checks
 ├── tests/test_v2.py               v2 unit tests (synthetic, offline) + v1-reproduction check
 ├── requirements.txt, pyproject.toml

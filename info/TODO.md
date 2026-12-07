@@ -129,6 +129,13 @@ Check items off as completed. Add new ones as they come up; keep entries short a
       the modern record "twice too good" (review note 8).
 - [x] Paper drafts made local-only (2026-11-30): `paper/v2.0/` and `paper/v2.1/` gitignored and
       untracked; on 2026-12-07 also purged from the whole history (repo recreated on GitHub).
+- [x] History rewrite, 2026-12-07: commit author/committer emails set to the GitHub noreply address
+      (and `user.email` set to it locally); the personal address scrubbed from old `info/TODO.md` and
+      `scripts/enrich_bibliography.py` blobs (the Crossref contact now comes from `CROSSREF_MAILTO`).
+      It remains only in `paper/v1.0/tex/paper.tex`, the author contact of the public SSRN text.
+- [ ] Delete the renamed pre-rewrite repo `paunotari/portfolio-lab-old` (private; it still holds the
+      drafts' history). Needs the owner on the web (Settings → Danger zone) or a token with the
+      `delete_repo` scope. Local mirror backup: `paper/backups/2026-12-07_before_history_purge/`.
 - [ ] The GitHub repo was made PRIVATE on 2026-11-30 until the paper is finished: make it public
       again then (the SSRN v1.0 cites github.com/paunotari/portfolio-lab, a dead link meanwhile).
 - [x] Chapter 4 reframed (review note 9): §4.3 opens with what the regime layer is for, Exhibit 1
