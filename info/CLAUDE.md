@@ -50,10 +50,11 @@ portfolio_lab/                     (repo root)
 │   ├── v1.0/                      FROZEN — the SSRN version (2026-08-30; also git tag v1.0-ssrn).
 │   │                              tex/paper.tex (submitted LaTeX), draft.md / draft2.md (markdown
 │   │                              drafts), make_figures.py → figures/F0-F7.{pdf,png}. Do not edit.
-│   │                              v2.0/ and v2.1/ are LOCAL-ONLY since 2026-11-30: gitignored and
-│   │                              untracked, never pushed (owner decision); not in a fresh clone.
+│   │                              v2.0/ and v2.1/ are LOCAL-ONLY: gitignored since 2026-11-30 and
+│   │                              purged from the whole git history on 2026-12-07 (owner decision);
+│   │                              not in a fresh clone.
 │   ├── v2.1/                      CURRENT (2026-11-29): the condensed clean version (22 pp),
-│   │                              paper_v2_1.tex HAND-WRITTEN; build_assets.py → tables/ (compact
+│   │                              paper_v2_1.tex HAND-WRITTEN; scripts/build_paper_assets.py → tables/ (compact
 │   │                              exhibits, incl. its own Exhibit 1 `tab_worked` with the two
 │   │                              factor averages the gate compares) + figures/ (frontier, time
 │   │                              path, alpha decomposition). Needs `audit worked` run first.
@@ -66,6 +67,7 @@ portfolio_lab/                     (repo root)
 ├── src/portfolio_lab/             the Python package (see §4); v2/ = the v2.0 experiments
 ├── scripts/run_pipeline.py        one command to rebuild everything (v1)
 ├── scripts/run_v2.py              the v2.0 experiments → outputs/v2.0 + paper/v2.0/tables
+├── scripts/build_paper_assets.py  compact exhibits of paper v2.1 → paper/v2.1/{tables,figures}
 ├── tests/test_pipeline.py         data-integrity checks
 ├── tests/test_v2.py               v2 unit tests (synthetic, offline) + v1-reproduction check
 ├── requirements.txt, pyproject.toml
@@ -341,7 +343,7 @@ is 14 steps; see
     hand-typed Exhibit 1 had drifted from the run behind it (M46).
 23. **In paper v2.1 only the exhibits are generated; numbers in the PROSE are typed.** After any
     re-run, re-check the text against `numbers.json` / `outputs/v2.0/` — v2.0's prose had drifted
-    from its own tables in six places (M64). `v2.1/build_assets.py` writes
+    from its own tables in six places (M64). `scripts/build_paper_assets.py` writes
     `tables/time_path_facts.json` for the figures the text quotes from the time-path chart.
 
 ## 8. Extending it (conventions to keep)

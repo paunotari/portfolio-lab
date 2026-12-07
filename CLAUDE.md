@@ -36,8 +36,9 @@ For what the code does and how it's structured, read **[info/CLAUDE.md](info/CLA
      (force-push, history rewrite, deleting data, etc.) — this pre-authorization covers ordinary
      commit + push only.
    - **The paper drafts are never pushed.** `paper/v2.0/` and `paper/v2.1/` are gitignored and
-     untracked (owner decision, 2026-11-30): they live only on the owner's disk, with no git
-     history from that date. Never `git add -f` them. `paper/v1.0/` (SSRN) stays tracked.
+     untracked (owner decision, 2026-11-30): they live only on the owner's disk, and on 2026-12-07
+     they were purged from the whole git history (the GitHub repo was recreated). Never
+     `git add -f` them. `paper/v1.0/` (SSRN) stays tracked.
 
 ## Quick reference
 ```bash
@@ -47,7 +48,7 @@ python tests/test_optimizer.py      # optimizer-stack unit tests — must pass b
 python tests/test_v2.py             # v2.0 unit tests — must pass before committing
 python scripts/run_v2.py            # v2.0 experiments (collaborator review) -> outputs/v2.0, paper/v2.0/tables
 python paper/v2.0/build_v2_tex.py   # regenerate paper_v2.tex (v1 text + marked changes)
-python3 paper/v2.1/build_assets.py  # compact tables + figures of the condensed paper v2.1
+python3 scripts/build_paper_assets.py  # compact tables + figures of the condensed paper v2.1
 ```
 The interpreter is the system `python3` (the `.venv` has no packages). The paper lives in
 `paper/v1.0/` (frozen SSRN version), `paper/v2.0/` (colour-coded diff against v1) and `paper/v2.1/`

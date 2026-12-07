@@ -128,7 +128,7 @@ Check items off as completed. Add new ones as they come up; keep entries short a
 - [x] Exhibit 1 shows the two academic-factor averages the gate compares, and the text no longer calls
       the modern record "twice too good" (review note 8).
 - [x] Paper drafts made local-only (2026-11-30): `paper/v2.0/` and `paper/v2.1/` gitignored and
-      untracked; earlier versions remain in the GitHub history.
+      untracked; on 2026-12-07 also purged from the whole history (repo recreated on GitHub).
 - [ ] The GitHub repo was made PRIVATE on 2026-11-30 until the paper is finished: make it public
       again then (the SSRN v1.0 cites github.com/paunotari/portfolio-lab, a dead link meanwhile).
 - [x] Chapter 4 reframed (review note 9): §4.3 opens with what the regime layer is for, Exhibit 1
@@ -659,7 +659,7 @@ Check items off as completed. Add new ones as they come up; keep entries short a
       alongside "sleeve" at first use.
     - **MDES** letters never expanded; now "its minimum detectable effect size".
   - [x] **Title page completed, 2026-08-30.** Pau Notari Martí, independent researcher,
-    Valencian Community, Spain, [email redacted]. PMR requires one sentence giving each
+    Valencian Community, Spain, and a personal email. PMR requires one sentence giving each
     author's role and affiliation; with no institution behind the work, the accurate version
     states that plainly rather than inventing one. Dropped the corresponding-author line (PMR
     conditions it on multiple authors) and the street-address and telephone placeholders.

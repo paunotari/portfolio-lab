@@ -1520,7 +1520,7 @@ negative results on the regime layer stand.
 wealth until 2014-09 (−20% at worst, 2007-10), peaks 50% ahead (2024-11) and ends 23% ahead
 (2026-06). In 2022 its drawdown equals 1/N's (−28% vs −27%); all-weather and 1/N + trend ≈ −13%.
 **See:** `paper/v2.1/figures/F_time_path.pdf`, `tables/time_path_facts.json`.
-**Code:** `paper/v2.1/build_assets.py` from `outputs/v2.0/wf_returns_warmup60.csv`.
+**Code:** `scripts/build_paper_assets.py` (then `paper/v2.1/build_assets.py`) from `outputs/v2.0/wf_returns_warmup60.csv`.
 **Validation:** descriptive (one path, no test); tests 23/53/17 pass.
 
 ## M65 — Four of the 32 combinations are not in the menu: removing four at random barely moves it (2026-11-29)

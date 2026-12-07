@@ -37,3 +37,6 @@ data/raw/msci_api/
 # paper/v1.0 (the SSRN version) stays tracked.
 /paper/v2.0/
 /paper/v2.1/
+
+# Owner's local folder (the August SSRN PDF)
+/porfolio_lab_reseach/
