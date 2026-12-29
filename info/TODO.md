@@ -113,9 +113,10 @@ Check items off as completed. Add new ones as they come up; keep entries short a
 - [x] ~21-page clean version (`paper/v2.1/`), owner's review notes 1–5 applied, three charts that
       do not duplicate tables, email pnotari@uji.es; prose re-checked against the results (M64).
 - [ ] Owner reads it; continue collecting comments in `paper/v2.0/NOTAS_REVISION.md`.
-- [ ] Owner decides the affiliation line: the email is now @uji.es but the title page still says
-      "Independent researcher ... independently of any institutional affiliation".
-- [ ] Verify `merton1980` and `romano2005` against the journals (added in v2.1).
+- [ ] Owner decides the affiliation line: v2.2 drops the "no institutional affiliation" sentence, the
+      email is @uji.es, and the journal family asks for one sentence on role and affiliation.
+- [x] `merton1980` and `romano2005` verified (Crossref, 2026-12-29); Yuan–Zhou is 2024 in print, Boyd et
+      al. is JPM 50 (8), not arXiv.
 - [x] Second review round (pages up to §3): wording, and the false "four combinations have no index"
       sentence replaced, with the random-removal check (M65). Descriptive table no longer overflows.
 - [ ] Owner decision: collect the four absent indices (Europe Quality, World Enhanced Value, World
@@ -142,11 +143,11 @@ Check items off as completed. Add new ones as they come up; keep entries short a
 - [x] Pre-submission revision (2026-12-06, local `revision/`, one Reviewer↔Editor iteration): 31 fixes
       in green in `revision/final/main_marked.pdf` (23 pages, accepted by the owner); 0 number
       mismatches. Report with the pending author decisions: `revision/REVISION_REPORT.md` §5.
-- [ ] Owner: adopt `revision/final/` into `paper/v2.1/`, then work through REVISION_REPORT §5 (five
+- [x] `revision/final/` adopted as the base of `paper/v2.2/`; REVISION_REPORT §5 worked through (five
       numbers with no saved file, R1-08; family-wise p for volatility targeting's IR loss, R1-14;
       CI for the leader's ΔSharpe, R1-15; missing references and attributions, R1-33/34; exhibit
       generator changes: Exhibit 7/9 "19 sleeves" labels, ^a on Exhibit 5 row 4, p-value decimals).
-- [ ] Ledger corrections found by the revision (needs owner OK): M54 "seven Quality sleeves" → six
+- [x] Ledger corrections found by the revision (applied 2026-12-29): M54 "seven Quality sleeves" → six
       (also the `v2/benchmarks.py` docstring); M64 correlation range 0.74 → 0.78; M61 13.4% vs the
       figure's 13.3%; the sign-agreement entry must name its window (14/16 on 1997–2026, 13/16 on
       the paper's 1999–2026); caveat #24 in `info/CLAUDE.md` gives gold as 13%/0.05, M62 says
@@ -154,18 +155,29 @@ Check items off as completed. Add new ones as they come up; keep entries short a
 - [ ] If a strict 20-page limit is needed: relax the 12pt paragraph spacing (journal format) or
       move the 28-sleeve descriptive table out of the paper.
 
+### Paper v2.2 — rewritten for the reader (2026-12-29)
+
+- [x] Structure rebuilt around six questions (Exhibit 1); every section opens with its purpose and closes
+      with its result. Three referee rounds (major → minor → minor, no further review needed); reports,
+      responses and the text of each round in `paper/v2.2/reviews/` (local).
+- [ ] Owner and collaborator read v2.2.
+- [ ] Journal submission: switch `\ssrntrue` to `\ssrnfalse` (numbered references), and check the length
+      (about 7,000 words of body; the PMR family targets shorter articles) and its rule on AI use.
+- [ ] Not possible without new work, left out on purpose: independent menus to settle the redundancy
+      question (M57); funds actually open to individuals for each index.
+
 #### Alpha exposition — found while answering review questions (2026-12-29)
-Numbers re-derived independently and correct; what is missing is exposition:
-- [ ] Section 4.4: write out the difference regression (R_A - R_1/N on the factors) and say its
+Numbers re-derived independently and correct; what was missing is exposition. All fixed in v2.2:
+- [x] Section 4.4: write out the difference regression (R_A - R_1/N on the factors) and say its
       intercept is exactly alpha_A - alpha_1/N; state that alphas are monthly intercepts x 12.
-- [ ] `tab_beyond`: CAPM alpha is followed by alpha vs 1/N under ANOTHER model (primary), so
+- [x] `tab_beyond`: CAPM alpha is followed by alpha vs 1/N under ANOTHER model (primary), so
       3.0 - 0.5 does not give the +0.2 printed. Add the CAPM alpha vs 1/N (+2.5) or both primaries.
       It also mixes a t-statistic (own alpha) with bootstrap p-values (the rest).
-- [ ] The 1.23%/yr gap is 12 x the mean monthly difference; the race table prints only CAGR, whose
+- [x] The 1.23%/yr gap is 12 x the mean monthly difference; the race table prints only CAGR, whose
       gap is 1.66. Show the arithmetic mean excess return (12.63 vs 11.39) in an exhibit.
-- [ ] "Removing only the emerging-market swings leaves 0.7%": the regressor is EM MINUS developed
+- [x] "Removing only the emerging-market swings leaves 0.7%": the regressor is EM MINUS developed
       market (alpha 0.69, t 0.61); the EM market alone gives 3.3 (t 3.0). Reword.
-- [ ] Say that the low-beta (BAB) loading behind the +0.51 is itself not significant (0.07, t 1.4;
+- [x] Say that the low-beta (BAB) loading behind the +0.51 is itself not significant (0.07, t 1.4;
       profitability t 4.2), and that "regional +0.12" nets USA +3.47 against EM -1.84, Asia -1.31,
       Europe -0.91. The abstract's "profitable and low-risk stocks" leans on the former.
 

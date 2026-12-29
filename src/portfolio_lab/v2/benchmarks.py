@@ -4,7 +4,7 @@
 investor could have chosen WITHOUT the optimizer. Three, each refit every January on the same
 calendar as the walk-forward, constant-mix within the year, 10 bps on refit turnover:
 
-- 1/N over the 7 Quality sleeves (the factor min-variance ends up holding, chosen ex ante);
+- 1/N over the 6 Quality sleeves (the factor min-variance ends up holding, chosen ex ante);
 - inverse-variance over all 28 sleeves (training-window variances — the covariance-free
   cousin of min-variance);
 - 50/50 USA + World Quality — HINDSIGHT: the pair min-variance actually picked; an upper

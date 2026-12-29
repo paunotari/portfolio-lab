@@ -48,7 +48,7 @@ DISPLAY = {
     "Maximin (worst quadrant)": "Maximin (worst quadrant)",
     "Balanced sliders (5/5/5)": "Black-Litterman blend",
     "1/N + vol-target": "1/N + vol-target",
-    "1/N + trend (Faber 10m SMA)": "1/N + trend (10m SMA)",
+    "1/N + trend (Faber 10m SMA)": "1/N + trend (10 months)",
     "Dual momentum (Antonacci)": "Dual momentum",
 }
 GFC = ("2007-11-01", "2009-02-28")          # peak-to-trough of the global equity market

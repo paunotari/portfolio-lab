@@ -1285,7 +1285,8 @@ every refit; v1's FF-international run re-checked by the reviewer: 26/26).
   Japan +0.72; EM −1.84, Asia −1.31, Europe −0.91), **RMW +0.66**, **BAB +0.51** (loading 0.07,
   t 1.4), WML −0.38, SMB +0.08, α +0.24. Realised regional returns are not a premium; the
   explained part is profitability + low beta.
-- Naive ex-ante tilts (`v2/benchmarks.py`): 1/N over the 7 Quality sleeves Sharpe 0.824 (vs 1/N
+- Naive ex-ante tilts (`v2/benchmarks.py`): 1/N over the 6 Quality sleeves (corrected 2026-12-29: six, not seven;
+  Europe and World ex USA have none) Sharpe 0.824 (vs 1/N
   p 0.26); min-variance vs it **p 0.17** (0.16 in the 60 race); inverse-variance 0.778, min-var vs
   it p 0.063 (**0.038** in the 60 race); the hindsight USA+World Quality pair 0.957 (min-var vs it
   p 0.63).
@@ -1431,7 +1432,8 @@ race reproduced by a second code path (`audit.simple_race`: min-var +0.190, p 0.
 max-DR solver on known cases; the Treasury construct against an investable 7–10y fund (IEF,
 total return, 2002+: correlation 0.989, same mean); §6.1's facts (Quality β 0.912, worst-decile
 −7.95% vs −8.87%, 6 of 6; value/momentum excess correlations by region; full-sample min-var 4
-sleeves, DR² 1.283, vol floor 13.4%). Two things did not hold.
+sleeves, DR² 1.283, vol floor 13.4% with shrunk covariance, 13.3% with the sample covariance the
+frontier figure uses; `audit/paper_facts.json`). Two things did not hold.
 
 ## M62 — CORRECTION (data): the gold sleeve was MONTHLY-AVERAGE prices, not month-end
 **Claim (verified):** the gold "LBMA mirror" is, from 1960, the World Bank Pink Sheet: monthly
@@ -1483,7 +1485,8 @@ block automated downloads). **Status:** corrected for 2004-12 onward.
   12 seeds: 120 race 0.052–0.065 (the shipped 0.065 is the top of that range; mean 0.059); 80 race
   0.050–0.062, below 0.05 in 1 of 12 seeds; 60 race 0.068–0.075. No table bolds a p that prints as
   0.050 any more. Read every p near 0.05 as "about 0.06".
-- **Era sign-agreement is 14 of 16 cells, not 15** on current data (flips: market and size in
+- **Era sign-agreement is 14 of 16 cells, not 15** on current data with the 1997–2026 window; **13 of
+  16** on the paper's 1999–2026 window (flips: market and size in
   stagflation). Size is not used by the estimator; no downstream effect. Corrects M4.
 - **"No overlay beats 1/N on any menu" was never literally true** (min-var + vol-target 0.85 > 1/N
   0.75, in v1 too). True statement, verified on the baseline and all 8 leave-one-out menus: no
@@ -1504,7 +1507,8 @@ negative results on the regime layer stand.
 **Corrections (prose or table formatting that disagreed with the run behind it; all fixed in
 `paper/v2.1/`, still present in the v2.0 text):**
 - "Every other rule sits at p ≥ 0.17" was false: only those AHEAD of 1/N (laggards reach 0.067).
-- Correlation among the twelve equity rules without overlays is 0.74–0.999, not 0.78–0.999.
+- Correlation among the twelve equity rules without overlays is 0.78–0.999 on the 2009–2026 race
+  (re-derived 2026-12-29; an earlier version of this line said 0.74).
 - Min-var alpha over 1/N: the text quoted Newey-West p (0.08 CAPM, 0.06 Carhart) while the table
   showed bootstrap p (0.12, 0.096). Bootstrap is the one to quote.
 - `report.tex_alpha_vs_1n` bolded on the Newey-West p while printing the bootstrap p (cells with
@@ -1543,3 +1547,38 @@ is a close call at the single-test level. Removal is a proxy for addition, not t
 **Code:** `python -m portfolio_lab.v2.audit drop4` (light 4-rule race, `simple_race`; it reproduces
 the full-menu 0.93 / 0.75 / p 0.065). **Data:** 28 MSCI sleeves, 1999-01→2026-06.
 **Validation:** measured; tests pass.
+
+## M66 — Rewriting the paper for the reader (v2.2): what the claims can carry (2026-12-29)
+**No new experiment; the same results, read against each other.** Corrections to how earlier entries
+and drafts phrased them:
+- **"What you hold matters, how you weight it does not" compared two yardsticks** (volatility for the
+  menu, Sharpe for the rules). On the Sharpe ratio the menu change gives +0.03 (p 0.89) and min-variance
+  +0.19 (p 0.065). Bills lower volatility as well (6.7%, same Sharpe 0.7725), and T + gold added to the
+  28 sleeves at 1/N only reach 14.4%. Supported claim: *the share held outside equities sets the risk; a
+  higher Sharpe ratio is not shown.*
+- **Min-variance's +1.23%/yr over 1/N, by source** (primary model; M54's regional +0.12 split in two,
+  valued at the world index): tilt between regions **+0.90**, RMW +0.66, BAB +0.51, size/value/investment
+  +0.08, less equity exposure **−0.78**, WML −0.38, α +0.24. The split depends mildly on the reference
+  (tilt +0.82 to +0.93). "Profitability above all" is not what the models show: five regional markets
+  alone take the CAPM difference from 2.48 to 0.85 (p 0.29).
+- **95% interval of min-variance's Sharpe gap over 1/N: −0.02 to +0.40** (inverts the same studentized
+  bootstrap as the p of 0.065).
+- 1/N + vol-target's information ratio on 1/N (−0.83, p 0.003) becomes 0.052 after Holm over 16 rules.
+- Two unadjusted p < 0.05 not mentioned before: min-variance without Asia ex Japan (0.038) and the
+  worst-quadrant maximin with a 60-month rolling window (+0.21, p 0.036; not at 36, 80 or 120 months).
+- The maximin rules never use the current regime, so M32/M35/M61 test the value of the LABELS, not timing.
+- **The headline p depends mildly on the test version:** block bootstrap 0.054 / **0.065** / 0.079 for blocks
+  of 3 / 6 / 10 months; asymptotic Ledoit-Wolf 0.045 (t 2.0009). Bonferroni over 16 leaves none below 0.05.
+- **436 Sharpe comparisons with 1/N** (main race + variants + 1936 and international samples; 354 distinct):
+  6 below 0.05, three gains and three losses, about 22 expected by chance. A description, not a test: they
+  overlap, and the 54 of the menu exhibit (8 below 0.05, all gains) are apart.
+- Sleeve correlations, one definition for both: two styles of the same region 0.885, same style in two
+  regions 0.786 (0.769 if the plain index is left out). The most correlated pairs are World and ACWI in the
+  same style (0.997), so "the most correlated pairs are different factors in one region" was false.
+- Redundancy (M57): on the 1963 menus all three rules have the predicted sign (+0.89, +0.83, +0.77);
+  verdict is "no clear evidence", not "refuted".
+**See:** `outputs/v2.0/audit/paper_facts.json`, `alphas_exp120.csv`, `audit/widen_modern.csv`,
+`audit/race_loro_AC_Asia_ex_Japan.csv`, `race_excess_roll60_w120.csv`.
+**Code:** `scripts/build_paper_assets.py` (`facts`, `fig_decomposition`). **Data:** 28 MSCI sleeves,
+2009-01→2026-06. **Validation:** recomputed independently by hand and by a referee pass (621 exhibit
+cells against the result files, no mismatch); tests 23/53/17 pass.
